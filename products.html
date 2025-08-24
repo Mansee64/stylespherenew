@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleSphere - Products</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background-color: #fff8f0;
+    }
+
+    header {
+      background-color: #ffccdd;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #ff3399;
+      flex: 1;
+      text-align: center;
+    }
+
+    nav {
+      flex: 2;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .cart-icon {
+      font-size: 1.8rem;
+      color: #ff3399;
+      text-decoration: none;
+      margin-left: auto;
+    }
+
+    h2.page-title {
+      margin: 25px 0 10px;
+      color: #ff6699;
+      font-size: 2rem;
+    }
+
+    #searchBar {
+      margin: 15px auto;
+      padding: 10px;
+      width: 80%;
+      max-width: 400px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .product-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .product-card {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .product-card h3 {
+      font-size: 1.2rem;
+      margin: 10px 0 5px;
+      color: #ff6699;
+    }
+
+    .price {
+      font-size: 1rem;
+      color: #444;
+      font-weight: bold;
+    }
+
+    .description {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .cart-btn {
+      background-color: #ff6699;
+      border: none;
+      padding: 10px 15px;
+      color: white;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .cart-btn:hover {
+      background-color: #ff3366;
+    }
+
+    .buy-now-container {
+      margin: 30px 0;
+    }
+
+    .buy-btn {
+      background-color: #ff3399;
+      border: none;
+      padding: 12px 25px;
+      color: white;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .buy-btn:hover {
+      background-color: #e60073;
+    }
+
+    footer {
+      background-color: #ffccdd;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>StyleSphere</h1>
+    <nav>
+  <a href="index.html">Home</a>
+  <a href="products.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+    <!-- Cart icon on right side -->
+    <a href="cart.html" class="cart-icon">🛒</a>
+  </header>
+
+  <main>
+    <h2 class="page-title">Our Cute Collection 🎀</h2>
+    <input type="text" id="searchBar" placeholder="Search products...">
+
+    <section class="product-container" id="product-list"></section>
+
+    <!-- Buy now button at bottom -->
+    <div class="buy-now-container" id="buyNowContainer" style="display:none;">
+      <a href="cart.html"><button class="buy-btn">Proceed to Buy Now</button></a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 StyleSphere. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const products = [
+      { name: "White T-Shirt", price: 499, description: "Soft cotton T-shirt for kids", image: "https://via.placeholder.com/250" },
+      { name: "Blue Jeans", price: 999, description: "Trendy and comfy jeans", image: "https://via.placeholder.com/250" },
+      { name: "Cute Sneakers", price: 1299, description: "Perfect for playful kids", image: "https://via.placeholder.com/250" },
+      { name: "Pink Dress", price: 1499, description: "Adorable dress for special occasions", image: "https://via.placeholder.com/250" }
+    ];
+
+    const productList = document.getElementById("product-list");
+    const searchBar = document.getElementById("searchBar");
+    const buyNowContainer = document.getElementById("buyNowContainer");
+
+    function addToCart(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(products[index]);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(products[index].name + " added to cart!");
+      buyNowContainer.style.display = "block"; // show buy now button after adding item
+    }
+
+    function displayProducts(items) {
+  productList.innerHTML = "";
+  items.forEach((product, index) => {
+    productList.innerHTML += `
+      <div class="product-card">
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p class="price">₹${product.price}</p>
+        <p class="description">${product.description}</p>
+        <div class="button-group">
+          <button class="cart-btn" onclick="addToCart(${index})">Add to Cart</button>
+          <button class="buy-btn" onclick="buyNow(${index})">Buy Now</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+
+// Function to buy a single product immediately
+function buyNow(index) {
+  // Add only this product to cart
+  let cart = [products[index]];
+  localStorage.setItem("cart", JSON.stringify(cart));
+  // Redirect to cart page
+  window.location.href = "cart.html";
+}
+
+
+    // Initial display
+    displayProducts(products);
+
+    // Search functionality
+    searchBar.addEventListener("input", e => {
+      const searchText = e.target.value.toLowerCase();
+      const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(searchText) ||
+        p.description.toLowerCase().includes(searchText)
+      );
+      displayProducts(filtered);
+    });
+  </script>
+
+</body>
+</html>

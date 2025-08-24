@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - StyleSphere</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background-color: #fff8f0;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #ffccdd;
+      padding: 15px;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #ff3399;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .cart-container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+
+    .cart-item img {
+      width: 70px;
+      border-radius: 8px;
+    }
+
+    .cart-details {
+      text-align: left;
+      flex: 1;
+      margin-left: 15px;
+    }
+
+    .remove-btn {
+      background-color: #ff6699;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background-color: #ff3366;
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #444;
+    }
+
+    .checkout-btn, .continue-btn {
+      margin-top: 15px;
+      background-color: #ff3399;
+      border: none;
+      padding: 12px 25px;
+      color: white;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .checkout-btn:hover, .continue-btn:hover {
+      background-color: #e60073;
+    }
+
+    /* Checkout Form */
+    .checkout-form {
+      margin-top: 30px;
+      text-align: left;
+      display: none; /* hidden until button clicked */
+    }
+
+    .checkout-form label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    .checkout-form input, .checkout-form textarea, .checkout-form select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .place-order-btn {
+      background-color: #28a745;
+      border: none;
+      padding: 12px 25px;
+      color: white;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .place-order-btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>StyleSphere</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="cart-container">
+      <h2>Your Shopping Cart 🛒</h2>
+      <div id="cart-items"></div>
+      <div class="total" id="cart-total">Total: ₹0</div>
+
+      <!-- New Continue Shopping button -->
+      <a href="products.html"><button class="continue-btn">⬅ Continue Shopping</button></a>
+      
+      <button class="checkout-btn" onclick="showCheckout()">Proceed to Checkout</button>
+
+      <!-- Checkout Form -->
+      <form class="checkout-form" id="checkout-form">
+        <h3>Checkout Details</h3>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="address">Address</label>
+        <textarea id="address" rows="3" required></textarea>
+
+        <label for="payment">Payment Method</label>
+        <select id="payment" required>
+          <option value="">-- Select --</option>
+          <option value="COD">Cash on Delivery</option>
+          <option value="Card">Credit/Debit Card</option>
+          <option value="UPI">UPI</option>
+        </select>
+
+        <button type="submit" class="place-order-btn">Place Order</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 StyleSphere. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const cartItemsContainer = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+    const checkoutForm = document.getElementById("checkout-form");
+
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = "<p>Your cart is empty 🛍️</p>";
+        document.querySelector(".checkout-btn").style.display = "none";
+      } else {
+        cart.forEach((item, index) => {
+          total += item.price;
+
+          cartItemsContainer.innerHTML += `
+            <div class="cart-item">
+              <img src="${item.image}" alt="${item.name}">
+              <div class="cart-details">
+                <h3>${item.name}</h3>
+                <p>₹${item.price}</p>
+              </div>
+              <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+            </div>
+          `;
+        });
+      }
+
+      cartTotal.textContent = "Total: ₹" + total;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function showCheckout() {
+      checkoutForm.style.display = "block";
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    // Handle form submit
+    checkoutForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("🎉 Order placed successfully! Thank you for shopping with StyleSphere.");
+      localStorage.removeItem("cart"); // clear cart
+      cart = [];
+      renderCart();
+      checkoutForm.reset();
+      checkoutForm.style.display = "none";
+    });
+
+    renderCart();
+  </script>
+
+</body>
+</html>
